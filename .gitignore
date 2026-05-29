@@ -1,0 +1,28 @@
+# Flutter
+**/.dart_tool/
+**/build/
+
+# ASP.NET
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+
+# IDE
+.idea/
+
+# SQLite
+*.db
+*.db-wal
+*.db-shm
+
+# Logs
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Published backend
+spendlog_app/backend/
