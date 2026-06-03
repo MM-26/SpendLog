@@ -76,44 +76,51 @@ class ArchiveDetailScreen extends ConsumerWidget {
             final archive = archiveDetail.archive;
             final expenses = archiveDetail.expenses;
 
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-
-              children: [
-                Text(
-                  archive.monthName,
-
-                  style: const TextStyle(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
+            return SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    archive.monthName,
+                    style: const TextStyle(
+                      fontSize: 32,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
-                ),
 
-                const SizedBox(height: 6),
-                const Text(
-                  'Detailed monthly expense breakdown.',
-                  style: TextStyle(color: Colors.black54, fontSize: 15),
-                ),
+                  const SizedBox(height: 6),
 
-                const SizedBox(height: 32),
+                  const Text(
+                    'Detailed monthly expense breakdown.',
+                    style: TextStyle(color: Colors.black54, fontSize: 15),
+                  ),
 
-                MonthTotalCard(
-                  total: archive.total,
-                  monthYear: archive.monthName,
-                ),
+                  const SizedBox(height: 32),
 
-                const SizedBox(height: 36),
-                const Text(
-                  'Expenses',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                ),
+                  MonthTotalCard(
+                    total: archive.total,
+                    monthYear: archive.monthName,
+                  ),
 
-                const SizedBox(height: 18),
+                  const SizedBox(height: 36),
 
-                Expanded(
-                  child: expenses.isEmpty
-                      ? const Center(child: Text('No archived expenses found.'))
+                  const Text(
+                    'Expenses',
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  expenses.isEmpty
+                      ? const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 40),
+                          child: Center(
+                            child: Text('No archived expenses found.'),
+                          ),
+                        )
                       : ListView.builder(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
                           itemCount: expenses.length,
                           itemBuilder: (context, index) {
                             final expense = expenses[index];
@@ -236,8 +243,8 @@ class ArchiveDetailScreen extends ConsumerWidget {
                             );
                           },
                         ),
-                ),
-              ],
+                ],
+              ),
             );
           },
 

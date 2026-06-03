@@ -32,13 +32,13 @@ public class ExpenseService : IExpenseService
         int userId,
         CancellationToken cancellationToken)
     {
-        DateTime utcNow = DateTime.UtcNow;
+        DateTime Now = DateTime.Now;
 
         List<ExpenseDto> expenses = await _context.Expenses
             .Where(x =>
                 x.UserId == userId &&
-                x.CreatedAt.Year == utcNow.Year &&
-                x.CreatedAt.Month == utcNow.Month)
+                x.CreatedAt.Year == Now.Year &&
+                x.CreatedAt.Month == Now.Month)
             .OrderByDescending(x => x.CreatedAt)
             .Select(x => new ExpenseDto
             {
@@ -59,14 +59,14 @@ public class ExpenseService : IExpenseService
     int userId,
     CancellationToken cancellationToken)
     {
-        DateTime utcNow = DateTime.UtcNow;
+        DateTime Now = DateTime.Now;
 
         double total =
             await _context.Expenses
                 .Where(x =>
                     x.UserId == userId &&
-                    x.CreatedAt.Year == utcNow.Year &&
-                    x.CreatedAt.Month == utcNow.Month)
+                    x.CreatedAt.Year == Now.Year &&
+                    x.CreatedAt.Month == Now.Month)
                 .SumAsync(
                     x => (double)x.Amount,
                     cancellationToken);
@@ -76,8 +76,8 @@ public class ExpenseService : IExpenseService
 
         return new MonthlyTotalDto
         {
-            Month = utcNow.Month,
-            Year = utcNow.Year,
+            Month = Now.Month,
+            Year = Now.Year,
             Total = finalTotal
         };
     }
@@ -96,7 +96,7 @@ public class ExpenseService : IExpenseService
             UserId = userId,
             Description = request.Description.Trim(),
             Amount = request.Amount,
-            CreatedAt = DateTime.UtcNow
+            CreatedAt = DateTime.Now
         };
 
         await _context.Expenses.AddAsync(

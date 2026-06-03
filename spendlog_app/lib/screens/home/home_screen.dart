@@ -17,17 +17,13 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final expensesAsync = ref.watch(expensesThisMonthProvider);
-
     final totalAsync = ref.watch(monthTotalProvider);
 
     return DesktopScaffold(
       sidebar: AppSidebar(
         username: ref.watch(currentUserProvider).value?.username ?? 'User',
-
         selectedIndex: 0,
-
         onDashboardTap: () {},
-
         onArchiveTap: () {
           Navigator.pushNamed(context, '/history');
         },
@@ -35,7 +31,6 @@ class HomeScreen extends ConsumerWidget {
         onAddExpenseTap: () {
           showDialog(
             context: context,
-
             builder: (context) {
               return const AddExpenseDialog();
             },
@@ -44,15 +39,10 @@ class HomeScreen extends ConsumerWidget {
 
         onLogoutTap: () async {
           await ref.read(authRepositoryProvider).logout();
-
           ref.read(authStateProvider.notifier).state = false;
-
           ref.invalidate(expensesThisMonthProvider);
-
           ref.invalidate(monthTotalProvider);
-
           ref.invalidate(allArchivesProvider);
-
           ref.invalidate(currentUserProvider);
 
           if (!context.mounted) {
@@ -65,13 +55,10 @@ class HomeScreen extends ConsumerWidget {
 
       child: Container(
         color: const Color(0xFFF7F8FC),
-
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 42, vertical: 34),
-
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-
             children: [
               // Header
               const SizedBox(height: 34),
@@ -80,7 +67,6 @@ class HomeScreen extends ConsumerWidget {
                 data: (total) {
                   return MonthTotalCard(
                     total: total,
-
                     monthYear: 'Current Month',
                   );
                 },
@@ -98,7 +84,6 @@ class HomeScreen extends ConsumerWidget {
 
               const Text(
                 'Recent Expenses',
-
                 style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
 
@@ -109,12 +94,9 @@ class HomeScreen extends ConsumerWidget {
                   if (expenses.isEmpty) {
                     return Container(
                       width: double.infinity,
-
                       padding: const EdgeInsets.symmetric(vertical: 80),
-
                       decoration: BoxDecoration(
                         color: Colors.white,
-
                         borderRadius: BorderRadius.circular(28),
                       ),
 
@@ -122,9 +104,7 @@ class HomeScreen extends ConsumerWidget {
                         children: [
                           Icon(
                             Icons.receipt_long_rounded,
-
                             size: 52,
-
                             color: Colors.black26,
                           ),
 
@@ -132,10 +112,8 @@ class HomeScreen extends ConsumerWidget {
 
                           Text(
                             'No expenses added yet.',
-
                             style: TextStyle(
                               color: Colors.black54,
-
                               fontSize: 16,
                             ),
                           ),
@@ -146,17 +124,12 @@ class HomeScreen extends ConsumerWidget {
 
                   return ListView.builder(
                     itemCount: expenses.length,
-
                     shrinkWrap: true,
-
                     physics: const NeverScrollableScrollPhysics(),
-
                     itemBuilder: (context, index) {
                       final expense = expenses[index];
-
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 16),
-
                         child: ExpenseListItem(
                           description: expense.description,
                           amount: expense.amount,
@@ -164,7 +137,6 @@ class HomeScreen extends ConsumerWidget {
                           onEdit: () {
                             showDialog(
                               context: context,
-
                               builder: (context) {
                                 return EditExpenseDialog(expense: expense);
                               },
@@ -173,21 +145,16 @@ class HomeScreen extends ConsumerWidget {
                           onDelete: () async {
                             final confirmed = await showDialog<bool>(
                               context: context,
-
                               builder: (context) {
                                 return AlertDialog(
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(24),
                                   ),
-
                                   title: const Text('Delete Expense'),
-
                                   content: const Text(
                                     'Are you sure you want to delete this expense?',
                                   ),
-
                                   actionsAlignment: MainAxisAlignment.end,
-
                                   actions: [
                                     ElevatedButton(
                                       onPressed: () {
@@ -207,7 +174,6 @@ class HomeScreen extends ConsumerWidget {
                                           ),
                                         ),
                                       ),
-
                                       child: const Text('Cancel'),
                                     ),
 
@@ -227,7 +193,6 @@ class HomeScreen extends ConsumerWidget {
                                           ),
                                         ),
                                       ),
-
                                       child: const Text('Delete'),
                                     ),
                                   ],
@@ -242,7 +207,6 @@ class HomeScreen extends ConsumerWidget {
                             await ref
                                 .read(expenseRepositoryProvider)
                                 .deleteExpense(expense.id);
-
                             ref.invalidate(expensesThisMonthProvider);
                             ref.invalidate(monthTotalProvider);
                             ref.invalidate(allArchivesProvider);

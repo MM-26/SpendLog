@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-
 import 'package:intl/intl.dart';
-
 import '../../../core/utils/currency_formatter.dart';
 
 /// Displays a single expense item.
@@ -30,17 +28,12 @@ class ExpenseListItem extends StatelessWidget {
 
       decoration: BoxDecoration(
         color: Colors.white,
-
         borderRadius: BorderRadius.circular(26),
-
         border: Border.all(color: const Color(0xFFF1F2F6)),
-
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.035),
-
             blurRadius: 24,
-
             offset: const Offset(0, 10),
           ),
         ],
@@ -55,12 +48,9 @@ class ExpenseListItem extends StatelessWidget {
 
             child: Container(
               width: 100,
-
               height: 100,
-
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-
                 color: const Color(0xFF7B61FF).withValues(alpha: 0.04),
               ),
             ),
@@ -71,47 +61,33 @@ class ExpenseListItem extends StatelessWidget {
               Container(
                 width: 56,
                 height: 56,
-
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
                     colors: [Color(0xFFF1EEFF), Color(0xFFE5DEFF)],
-
                     begin: Alignment.topLeft,
-
                     end: Alignment.bottomRight,
                   ),
-
                   borderRadius: BorderRadius.circular(18),
                 ),
 
                 child: const Icon(
                   Icons.receipt_long_rounded,
-
                   color: Color(0xFF7B61FF),
-
                   size: 26,
                 ),
               ),
-
               const SizedBox(width: 18),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-
                   children: [
                     Text(
                       description,
-
                       maxLines: 1,
-
                       overflow: TextOverflow.ellipsis,
-
                       style: const TextStyle(
                         fontSize: 16.5,
-
                         fontWeight: FontWeight.w700,
-
                         height: 1.2,
                       ),
                     ),
@@ -122,9 +98,7 @@ class ExpenseListItem extends StatelessWidget {
                       children: [
                         const Icon(
                           Icons.schedule_rounded,
-
                           size: 14,
-
                           color: Colors.black38,
                         ),
 
@@ -132,12 +106,9 @@ class ExpenseListItem extends StatelessWidget {
 
                         Text(
                           formattedDate,
-
                           style: const TextStyle(
                             color: Colors.black45,
-
                             fontSize: 13.5,
-
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -151,7 +122,6 @@ class ExpenseListItem extends StatelessWidget {
 
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
-
                 children: [
                   Text(
                     CurrencyFormatter.format(amount),
@@ -166,7 +136,6 @@ class ExpenseListItem extends StatelessWidget {
 
                   Row(
                     mainAxisSize: MainAxisSize.min,
-
                     children: [
                       GestureDetector(
                         onTap: onEdit,

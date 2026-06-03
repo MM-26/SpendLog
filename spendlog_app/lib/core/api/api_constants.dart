@@ -5,14 +5,11 @@ abstract final class ApiConstants {
 
   /// Auth endpoints.
   static const String login = '/auth/login';
-
   static const String register = '/auth/register';
 
   /// Expense endpoints.
   static const String currentMonthExpenses = '/expenses/current-month';
-
   static const String monthlyTotal = '/expenses/monthly-total';
-
   static const String expenses = '/expenses';
 
   /// Archive endpoints.
